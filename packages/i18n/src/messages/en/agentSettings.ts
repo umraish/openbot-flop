@@ -254,4 +254,33 @@ export const messages = defineMessages("agentSettings", {
     "Site sign-ins stay in the old profile. The agent must sign in to these sites again.",
   "agentSettings.runtime.workspaceEnforcedProcess":
     "The whole {provider} process runs in a sandbox, so a write outside fails. Available on macOS only.",
+  "agentSettings.flop.title": "Flop wallet",
+  "agentSettings.flop.description":
+    "This agent has its own Flop testnet wallet. The key stays on this computer. OpenBot does not show the password.",
+  "agentSettings.flop.help":
+    "Flop counts every wallet of one person as one participant. The endpoint runs only on this computer, at 127.0.0.1. Other providers stay available.",
+  "agentSettings.flop.appraisal":
+    "If a paid reply fails and asks for an HTLC appraisal profile, the testnet refused the payment. OpenBot shows the error and stays open.",
+  "agentSettings.flop.address": "Wallet address",
+  "agentSettings.flop.copy": "Copy address",
+  "agentSettings.flop.copied": "Copied",
+  "agentSettings.flop.balance": "Testnet balance",
+  "agentSettings.flop.balanceUnit": "{amount} FLOP",
+  "agentSettings.flop.endpoint": "Endpoint",
+  "agentSettings.flop.endpointStopped": "Stopped",
+  "agentSettings.flop.endpointStarting": "Starting",
+  "agentSettings.flop.endpointRunning": "Running",
+  "agentSettings.flop.endpointError": "Error",
+  "agentSettings.flop.setup": "Set up Flop wallet",
+  "agentSettings.flop.import": "Import wallet",
+  "agentSettings.flop.refresh": "Refresh balance",
+  "agentSettings.flop.claim": "Claim testnet faucet",
+  "agentSettings.flop.claimHelp": "A retry uses the same claim number, so the faucet cannot pay that claim twice.",
+  "agentSettings.flop.start": "Start endpoint",
+  "agentSettings.flop.stop": "Stop endpoint",
+  "agentSettings.flop.use": "Use Flop for this agent",
+  "agentSettings.flop.useDescription":
+    "Send this agent's chats through its local Flop endpoint. Turn this off to return to the previous provider.",
+  "agentSettings.flop.loadFailed": "The Flop wallet status could not load.",
+  "agentSettings.flop.noAddress": "This agent does not have a Flop wallet yet.",
 });

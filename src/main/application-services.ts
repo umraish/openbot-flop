@@ -267,6 +267,8 @@ import {
   type ExternalLinkPreferenceStore,
 } from "./external-link-opener";
 import { feedbackFacts, feedbackSender } from "./feedback";
+import { createFlopHost } from "./flop/flop-host";
+import type { FlopService } from "./flop/flop-service";
 import { githubAppConfig } from "./github-connector-config";
 import { GitHubConnectorService } from "./github-connector-service";
 import { GitHubConnectorStore } from "./github-connector-store";
@@ -682,6 +684,7 @@ const TEARDOWN_ORDER = {
   nearWallet: 107.6,
   automation: 108,
   storageUsage: 109,
+  flop: 109.2,
   service: 110,
   processLauncher: 110.25,
   cuaDriver: 110.5,
@@ -841,6 +844,7 @@ export interface ApplicationServices {
   serverMode: ServerMode | null;
   customProviders: CustomProviderStore;
   customProviderChanges: CustomProviderChanges;
+  flop: FlopService;
   customAgentChanges: CustomAgentChanges;
   acpRegistry: AcpRegistry;
   providerDetection: ProviderDetection;
@@ -3125,6 +3129,17 @@ export async function createApplicationServices({
     providerRuntimes,
     refreshModelReasoning: () => modelReasoning.refresh().pipe(Effect.map(({ changed }) => changed)),
   });
+  const flop = await createFlopHost({
+    userDataPath: app.getPath("userData"),
+    cipher: secretCipher,
+    agents: service,
+    providers: customProviderChanges,
+    customProviders,
+    notify: (state) => {
+      for (const window of BrowserWindow.getAllWindows()) sendToRenderer(window, IPC_ENDPOINTS.flop.changed, state);
+    },
+  });
+  teardown.push(TEARDOWN_ORDER.flop, "the Flop endpoints", () => Effect.runPromise(flop.stopAll()));
   modelReasoningWait = Effect.runFork(
     Effect.gen(function* () {
       for (const wait of MODEL_REASONING_RETRY_WAITS_MS) {
@@ -4897,6 +4912,7 @@ export async function createApplicationServices({
     serverMode,
     customProviders,
     customProviderChanges,
+    flop,
     customAgentChanges,
     acpRegistry,
     providerDetection,

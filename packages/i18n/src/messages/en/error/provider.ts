@@ -670,4 +670,37 @@ export const messages = defineMessages("error.provider", {
   "error.provider.hermesNeedsGitCurl": "Hermes Agent needs git and curl. Install them, then try again.",
   "error.provider.registryRemoveBusy":
     "Wait for the agent installation and active ACP work to finish before you remove it.",
+  "error.provider.flopNoSecureStorage":
+    "This computer cannot protect a wallet password, so OpenBot did not create a Flop wallet.",
+  "error.provider.flopNodeMissing": "Install Node.js 24 and npm, then set up the Flop wallet again.",
+  "error.provider.flopCliFailed": "OpenBot could not install the Flop tools. Detail: {detail}",
+  "error.provider.flopWalletFailed": "OpenBot could not create the Flop wallet. Detail: {detail}",
+  "error.provider.flopWalletUnreadable": "OpenBot cannot read this Flop wallet.",
+  "error.provider.flopPasswordMissing":
+    "The wallet file is on this computer, but the saved password is not. Import the wallet on Windows.",
+  "error.provider.flopImportMissing": "That folder has no wallet.json file.",
+  "error.provider.flopImportWindows": "OpenBot can read this saved password only on Windows.",
+  "error.provider.flopImportFailed": "OpenBot could not read the saved wallet password.",
+  "error.provider.flopImportDifferent": "This agent already has a different Flop wallet. OpenBot did not replace it.",
+  "error.provider.flopImportUsed": "Another agent already uses that wallet folder.",
+  "error.provider.flopPortsFull": "OpenBot could not find a free local port for the Flop endpoint.",
+  "error.provider.flopEndpointFailed": "The Flop endpoint stopped. Detail: {detail}",
+  "error.provider.flopEndpointSilent": "The Flop endpoint did not answer on this computer.",
+  "error.provider.flopBalanceFailed": "OpenBot could not read the testnet balance. Detail: {detail}",
+  "error.provider.flopFaucetFailed": "The faucet claim did not finish. Detail: {detail}",
+  "error.provider.flopFaucetBusy": "The testnet faucet is busy. Nothing was paid. Wait, then claim again.",
+  "error.provider.flopFaucetDaily": "The shared faucet limit for 24 hours is full. Nothing was paid. Try again later.",
+  "error.provider.flopFaucetWallet": "This wallet reached its own 24 hour faucet limit. Nothing was paid.",
+  "error.provider.flopFaucetStarting": "The testnet faucet is starting. Nothing was paid. Try again later.",
+  "error.provider.flopFaucetLow": "The testnet faucet has no funds right now. Nothing was paid.",
+  "error.provider.flopFaucetClosed": "The testnet faucet is not paying right now. Nothing was paid.",
+  "error.provider.flopFaucetPending":
+    "The faucet accepted the claim, but it is not final yet. Claim again to check the same claim.",
+  "error.provider.flopFaucetPaid": "The faucet paid this wallet.",
+  "error.provider.flopSwitchFailed": "OpenBot could not switch this agent to Flop. Detail: {detail}",
+  "error.provider.flopAppraisal":
+    "The testnet refused this paid reply. It asked for a registered HTLC appraisal profile. Detail: {detail}",
+  "error.provider.flopAgentMissing": "This agent is not on this computer.",
+  "error.provider.flopRegistry":
+    "OpenBot could not read the saved Flop wallet list. The wallet files on disk were not deleted.",
 });

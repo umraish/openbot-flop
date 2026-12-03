@@ -42,6 +42,7 @@ import { createBrowserProfilesStore } from "../browser/stores/browser-profiles-s
 import { type AgentFilesOptions, AgentFilesSettings } from "../files/AgentFilesSettings";
 import { filesPort } from "../files/files-port";
 import { createStorageUsage } from "../files/storage-usage";
+import { FlopAgentPanel } from "../flop/FlopAgentPanel";
 import { AgentMemoriesSettings } from "./AgentMemoriesSettings";
 import { AgentRoutinesSettings, type DetailLeaveGuard, type RoutineSelectionRequest } from "./AgentRoutinesSettings";
 import { AgentSkillsModal, type AgentSkillsMode, type SkillDetail } from "./AgentSkillsModal";
@@ -616,6 +617,9 @@ export default function AgentSettingsPanel(props: AgentSettingsPanelProps) {
         </>
       }
     >
+      <Show when={props.localHost === true}>
+        <FlopAgentPanel agentId={props.agent.id} />
+      </Show>
       <Show when={draft.instructions.open && props.instructionsFile}>
         {(calls) => (
           <AgentInstructionsView

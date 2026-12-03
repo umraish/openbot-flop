@@ -350,6 +350,7 @@ import {
   decodeEmailSuggestResult,
   decodeEmailThread,
 } from "./email-decoding";
+import { decodeFlopAgentState } from "./flop-decoding";
 import { decodeHostReleaseStatusFromMain } from "./host-release-decoding";
 import { decodeMacAutomationResults } from "./mac-automation-decoding";
 import {
@@ -1275,6 +1276,17 @@ const openbotApi: OpenBotDesktopApi = {
     create: decodeServer,
     restart: decodeVoid,
     delete: decodeVoid,
+  }),
+  flop: bridgeGroup(IPC_ENDPOINTS.flop, {
+    status: decodeFlopAgentState,
+    setup: decodeFlopAgentState,
+    importWallet: decodeFlopAgentState,
+    refreshBalance: decodeFlopAgentState,
+    claimFaucet: decodeFlopAgentState,
+    start: decodeFlopAgentState,
+    stop: decodeFlopAgentState,
+    setUse: decodeFlopAgentState,
+    changed: decodeFlopAgentState,
   }),
   customProviders: bridgeGroup(IPC_ENDPOINTS.customProviders, {
     list: decodeCustomProviders,

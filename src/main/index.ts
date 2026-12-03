@@ -99,6 +99,7 @@ import { registerIpcGroups } from "./ipc/define-ipc-group";
 import { dynamicIslandIpcHandlers } from "./ipc/dynamic-island-handlers";
 import { emailIpcHandlers } from "./ipc/email-handlers";
 import { eventsIpcHandlers } from "./ipc/events-handlers";
+import { flopIpcHandlers } from "./ipc/flop-handlers";
 import { githubConnectorIpcHandlers } from "./ipc/github-connector-handlers";
 import { hostAdminIpcHandlers } from "./ipc/host-admin-handlers";
 import { hostedServerIpcHandlers } from "./ipc/hosted-server-handlers";
@@ -838,6 +839,7 @@ function registerIpcHandlers({
   routineFeed,
   events,
   customProviderChanges,
+  flop,
   customAgentChanges,
   acpRegistry,
   providerDetection,
@@ -1000,6 +1002,7 @@ function registerIpcHandlers({
     ...hostedServerIpcHandlers({ hostedServers }),
     ...localServerIpcHandlers({ localServers }),
     ...customProviderIpcHandlers(customProviderChanges),
+    ...flopIpcHandlers({ flop, translate: language.translate }),
     ...customAgentIpcHandlers({ changes: customAgentChanges, remoteServers }),
     ...acpRegistryIpcHandlers(acpRegistry, remoteServers),
     ...providerDetectionIpcHandlers({
