@@ -101,6 +101,7 @@
 @import "@openbot/ui/features/settings/plan-start.css";
 @import "@openbot/ui/features/settings/mcp-connect-dialog.css";
 @import "./features/provider-updates/provider-updates.css";
+@import "./features/flop/flop-agent-panel.css";
 @import "@openbot/ui/features/custom-providers/custom-providers.css";
 @import "@openbot/ui/features/browser/browser-profiles.css";
 @import "@openbot/ui/features/vault/vault.css";

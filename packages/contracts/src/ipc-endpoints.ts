@@ -428,6 +428,7 @@ import type {
   ExternalLinkFallback,
   ExternalLinkPreference,
 } from "./ipc-external-links";
+import type { FlopAgentState, FlopUseInput } from "./ipc-flop";
 import type { GitHubConnectorRepositories, GitHubConnectorStatus } from "./ipc-github-connector";
 import type { GithubSkillSource } from "./ipc-github-skills";
 import type { ApplyHermesImportInput, HermesImportPreview } from "./ipc-hermes-import";
@@ -2222,6 +2223,17 @@ export const IPC_ENDPOINTS = {
     disconnect: request<string, void>()("remote-desktop:disconnect"),
     event: event<RemoteDesktopSession[]>()("remote-desktop:event"),
   },
+  flop: {
+    status: request<string, FlopAgentState>()("flop:status"),
+    setup: request<string, FlopAgentState>()("flop:setup"),
+    importWallet: request<string, FlopAgentState>()("flop:import-wallet"),
+    refreshBalance: request<string, FlopAgentState>()("flop:refresh-balance"),
+    claimFaucet: request<string, FlopAgentState>()("flop:claim-faucet"),
+    start: request<string, FlopAgentState>()("flop:start"),
+    stop: request<string, FlopAgentState>()("flop:stop"),
+    setUse: request<FlopUseInput, FlopAgentState>()("flop:set-use"),
+    changed: event<FlopAgentState>()("flop:changed"),
+  },
 } as const;
 
 export type IpcEndpoints = typeof IPC_ENDPOINTS;
@@ -2295,6 +2307,7 @@ export const IPC_GROUP_PATHS = {
   host: "host",
   events: "events",
   remoteDesktop: "remoteDesktop",
+  flop: "flop",
 } as const satisfies { readonly [Group in keyof IpcEndpoints]: string | null };
 
 export type IpcGroupName = keyof IpcEndpoints;
